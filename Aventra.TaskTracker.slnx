@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Aventra.TaskTracker.Core/Aventra.TaskTracker.Core.csproj" />
+  <Project Path="Aventra.TaskTracker.Data/Aventra.TaskTracker.Data.csproj" />
+</Solution>
