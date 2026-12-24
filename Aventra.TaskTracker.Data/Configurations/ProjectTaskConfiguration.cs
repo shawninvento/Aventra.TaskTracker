@@ -36,6 +36,7 @@ namespace Aventra.TaskTracker.Data.Configurations
 
             builder.Property(x => x.Status)
                 .HasColumnName("status")
+                .HasConversion<int>()
                 .IsRequired();
 
             builder.HasOne(x => x.Project)
