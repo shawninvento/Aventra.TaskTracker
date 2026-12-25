@@ -1,3 +1,4 @@
+using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -43,6 +44,23 @@ namespace Aventra.TaskTracker.Data.Configurations
                 .WithMany(x => x.Tasks)
                 .HasForeignKey(x => x.ProjectId)
                 .OnDelete(DeleteBehavior.NoAction);
+
+            DateTime createdDate = new(2026, 12, 25, 0, 0, 0, DateTimeKind.Utc);
+            int taskId = 1;
+            for (int projectId = 1; projectId <= 5; projectId++)
+            {
+                for (int taskNumber = 1; taskNumber <= 5; taskNumber++)
+                {
+                    builder.HasData(new ProjectTask
+                    {
+                        ProjectTaskId = taskId++,
+                        ProjectId = projectId,
+                        Title = $"Example project {projectId} - Task {taskNumber}",
+                        CreatedDate = createdDate,
+                        Status = ProjectTaskStatus.New
+                    });
+                }
+            }
         }
     }
 }

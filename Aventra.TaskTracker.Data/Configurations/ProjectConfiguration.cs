@@ -1,3 +1,4 @@
+using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -34,6 +35,19 @@ namespace Aventra.TaskTracker.Data.Configurations
                 .HasColumnName("status")
                 .HasConversion<int>()
                 .IsRequired();
+
+            DateTime createdDate = new(2026, 12, 25, 0, 0, 0, DateTimeKind.Utc);
+            for (int id = 1; id <= 5; id++)
+            {
+                builder.HasData(new Project
+                {
+                    ProjectId = id,
+                    Title = $"Example project {id}",
+                    Description = $"Description of project {id}",
+                    CreatedDate = createdDate,
+                    Status = ProjectStatus.New
+                });
+            }
         }
     }
 }

@@ -8,6 +8,8 @@ using Microsoft.Extensions.Logging;
 namespace Aventra.TaskTracker.Api.Controllers
 {
     [ApiController]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(typeof(ProblemDetails), 500)]
     [Route("api/tasks")]
     public class TasksController : ControllerBase
     {
@@ -21,6 +23,7 @@ namespace Aventra.TaskTracker.Api.Controllers
         }
 
         [HttpGet]
+        [ProducesResponseType(typeof(ProjectTaskDto[]), 200)]
         public async Task<IActionResult> GetProjectTasksAsync([FromQuery] GetProjectTasksRequest request, CancellationToken cancellationToken)
         {
             GetProjectTasksResponse response = await _manager.GetProjectTasksAsync(request, cancellationToken);
@@ -34,6 +37,8 @@ namespace Aventra.TaskTracker.Api.Controllers
         }
 
         [HttpGet("{id:int}", Name = "GetProjectTask")]
+        [ProducesResponseType(typeof(ProjectTaskDto), 200)]
+        [ProducesResponseType(404)]
         public async Task<IActionResult> GetProjectTaskAsync(int id, CancellationToken cancellationToken)
         {
             GetProjectTaskResponse response = await _manager.GetProjectTaskAsync(new GetProjectTaskRequest { ProjectTaskId = id }, cancellationToken);
@@ -48,6 +53,8 @@ namespace Aventra.TaskTracker.Api.Controllers
         }
 
         [HttpPost]
+        [ProducesResponseType(201)]
+        [ProducesResponseType(404)]
         public async Task<IActionResult> CreateProjectTaskAsync([FromBody] CreateProjectTaskRequest request, CancellationToken cancellationToken)
         {
             CreateProjectTaskResponse response = await _manager.CreateProjectTaskAsync(request, cancellationToken);
@@ -62,6 +69,8 @@ namespace Aventra.TaskTracker.Api.Controllers
         }
 
         [HttpPut("{id:int}")]
+        [ProducesResponseType(204)]
+        [ProducesResponseType(404)]
         public async Task<IActionResult> UpdateProjectTaskAsync(int id, [FromBody] UpdateProjectTaskRequest request, CancellationToken cancellationToken)
         {
             if (id != request.ProjectTaskId)
@@ -82,6 +91,8 @@ namespace Aventra.TaskTracker.Api.Controllers
         }
 
         [HttpDelete("{id:int}")]
+        [ProducesResponseType(204)]
+        [ProducesResponseType(404)]
         public async Task<IActionResult> DeleteProjectTaskAsync(int id, CancellationToken cancellationToken)
         {
             DeleteProjectTaskResponse response = await _manager.DeleteProjectTaskAsync(new DeleteProjectTaskRequest { ProjectTaskId = id }, cancellationToken);
